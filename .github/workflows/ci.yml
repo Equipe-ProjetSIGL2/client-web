@@ -1,0 +1,13 @@
+# CI du client React : lint, tests et build à chaque pull request et à chaque fusion sur main.
+# Le nom du job (ci) donne le check obligatoire "ci / build".
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  ci:
+    uses: Equipe-ProjetSIGL2/.github/.github/workflows/ci-front.yml@main
