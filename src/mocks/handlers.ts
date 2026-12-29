@@ -1,5 +1,6 @@
 import { http, HttpResponse } from 'msw'
 import type { Ecole, NouvelApprenti } from '../api/types'
+import { architectures, jalons, projets, projetsInterdits, ressources, taches } from './donnees-projets'
 import { ajouterApprenti, ajouterEcole, apprentis, calendrierDemo, ecoles, maitres } from './donnees'
 
 /** API simulée du service Apprentis, en attendant la passerelle et les vrais services. */
@@ -38,4 +39,34 @@ export const handlers = [
     const { ecoleId: _e, nouvelleEcole: _n, maitreId: _m, ...identite } = corps
     return HttpResponse.json(ajouterApprenti({ ...identite, ecole, maitre }), { status: 201 })
   }),
+
+  // Service Ressources (avant Projets : « */api/projets/:id » capterait aussi ces adresses)
+  http.get('*/api/ressources/projets/:id/architecture', ({ params }) => {
+    const a = architectures[String(params.id)]
+    return a ? HttpResponse.json(a) : HttpResponse.json({ message: 'Architecture introuvable' }, { status: 404 })
+  }),
+
+  http.get('*/api/ressources/projets/:id', ({ params }) => HttpResponse.json(ressources[String(params.id)] ?? [])),
+
+  // Service Projets
+  http.get('*/api/projets', ({ request }) => {
+    const q = (new URL(request.url).searchParams.get('recherche') ?? '').toLowerCase()
+    const liste = projets
+      .filter((p) => !projetsInterdits.has(p.id))
+      .filter((p) => !q || `${p.nom} ${p.client} ${p.chefDeProjet.prenom} ${p.chefDeProjet.nom}`.toLowerCase().includes(q))
+      .map(({ description: _d, equipes: _e, ...resume }) => resume)
+    return HttpResponse.json(liste)
+  }),
+
+  http.get('*/api/projets/:id', ({ params }) => {
+    const id = String(params.id)
+    if (projetsInterdits.has(id)) return HttpResponse.json({ message: 'Accès refusé' }, { status: 403 })
+    const p = projets.find((x) => x.id === id)
+    return p ? HttpResponse.json(p) : HttpResponse.json({ message: 'Projet introuvable' }, { status: 404 })
+  }),
+
+  http.get('*/api/projets/:id/taches', ({ params }) => HttpResponse.json(taches[String(params.id)] ?? [])),
+
+  http.get('*/api/projets/:id/jalons', ({ params }) => HttpResponse.json(jalons[String(params.id)] ?? [])),
+
 ]
