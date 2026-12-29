@@ -9,6 +9,11 @@ export interface EntreeNavigation {
 /** Menu principal : chaque entrée n'apparaît qu'aux rôles concernés. */
 export const NAVIGATION: EntreeNavigation[] = [
   { chemin: '/emploi-du-temps', libelle: 'Mon emploi du temps', roles: [ROLES.APPRENTI] },
+  {
+    chemin: '/projets',
+    libelle: 'Projets',
+    roles: [ROLES.ADMIN, ROLES.RH, ROLES.DIRECTION, ROLES.CHEF_PROJET, ROLES.APPRENTI, ROLES.MAITRE, ROLES.COLLABORATEUR],
+  },
   { chemin: '/apprentis', libelle: 'Apprentis', roles: [ROLES.RH, ROLES.MAITRE, ROLES.ECOLE, ROLES.ADMIN] },
 ]
 

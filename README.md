@@ -48,6 +48,7 @@ src/
   features/
     apprentis/  liste, fiche, formulaire RH (R01 à R04, M01, E01)
     calendrier/ calendrier d'alternance et Mon emploi du temps (P01)
+    projets/    liste des projets (L01) et page projet (P04)
   layout/       barre de navigation, menu filtré par rôle
   mocks/        API simulée (MSW) et données de démonstration
   pages/        accueil, page introuvable
@@ -68,7 +69,18 @@ src/
 | GET | `/api/ecoles` | Écoles connues |
 | GET | `/api/employes` | Employés pouvant être maîtres d'apprentissage |
 
-Le détail des champs est dans `src/api/types.ts`.
+Services Projets et Ressources (page projet, à valider avec Stéphane, Steve et Naulan) :
+
+| Méthode | Chemin | Usage |
+| --- | --- | --- |
+| GET | `/api/projets?recherche=` | Projets visibles par l'utilisateur, filtrés côté serveur |
+| GET | `/api/projets/{id}` | Projet, chef de projet et équipes. 403 si l'utilisateur n'y a pas accès |
+| GET | `/api/projets/{id}/taches` | Tâches du projet |
+| GET | `/api/projets/{id}/jalons` | Jalons du projet |
+| GET | `/api/ressources/projets/{id}/architecture` | Architecture en cours (service Ressources) |
+| GET | `/api/ressources/projets/{id}` | Ressources du projet (service Ressources) |
+
+Le détail des champs est dans `src/api/types.ts` et `src/api/types-projets.ts`.
 
 ## Sécurité
 

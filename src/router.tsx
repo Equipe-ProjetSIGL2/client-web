@@ -4,12 +4,16 @@ import { ROLES } from './auth/roles'
 import { ApprentisPage } from './features/apprentis/ApprentisPage'
 import { FicheApprentiPage } from './features/apprentis/FicheApprentiPage'
 import { NouvelApprentiPage } from './features/apprentis/NouvelApprentiPage'
+import { PageProjet } from './features/projets/PageProjet'
+import { ProjetsPage } from './features/projets/ProjetsPage'
 import { MonEmploiDuTempsPage } from './features/calendrier/MonEmploiDuTempsPage'
 import { AppLayout } from './layout/AppLayout'
 import { AccueilPage } from './pages/AccueilPage'
 import { PageIntrouvable } from './pages/PageIntrouvable'
 
 const lecteursApprentis = [ROLES.RH, ROLES.MAITRE, ROLES.ECOLE, ROLES.ADMIN]
+/** L'école n'a jamais accès au contenu des projets. */
+const lecteursProjets = [ROLES.ADMIN, ROLES.RH, ROLES.DIRECTION, ROLES.CHEF_PROJET, ROLES.APPRENTI, ROLES.MAITRE, ROLES.COLLABORATEUR]
 
 export const routes: RouteObject[] = [
   {
@@ -46,6 +50,22 @@ export const routes: RouteObject[] = [
         element: (
           <RequireRole roles={lecteursApprentis}>
             <FicheApprentiPage />
+          </RequireRole>
+        ),
+      },
+      {
+        path: 'projets',
+        element: (
+          <RequireRole roles={lecteursProjets}>
+            <ProjetsPage />
+          </RequireRole>
+        ),
+      },
+      {
+        path: 'projets/:id',
+        element: (
+          <RequireRole roles={lecteursProjets}>
+            <PageProjet />
           </RequireRole>
         ),
       },
